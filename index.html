@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo: Ảnh Hưởng Của Thời Tiết Đối Với Giá Điện | Viettel Networks</title>
+<meta name="description" content="Phân tích mối quan hệ giữa thời tiết khắc nghiệt và biến động giá điện tại Việt Nam 2019–2023">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#CC2936;
+  --red-dark:#8B0000;
+  --white:#FFFFFF;
+  --off-white:#F5F4F0;
+  --gray-light:#E8E6E0;
+  --gray-mid:#9A9590;
+  --gray-dark:#3A3530;
+  --black:#0F0E0C;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'IBM Plex Sans',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--white);color:var(--black);overflow-x:hidden;line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-light);padding:0 5vw}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:1200px;margin:0 auto}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-mark{width:32px;height:32px;background:var(--red);display:flex;align-items:center;justify-content:center}
+.nav-logo-mark svg{width:18px;height:18px;fill:white}
+.nav-brand{font-family:var(--font-display);font-size:18px;letter-spacing:0.05em;color:var(--red)}
+.nav-brand span{color:var(--black)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;font-weight:300;color:var(--gray-dark);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{background:var(--red);color:white;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:8px 20px;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--red-dark)}
+@media(max-width:768px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--black);display:grid;grid-template-columns:1fr 1fr;padding-top:56px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(255,255,255,0.03) 59px,rgba(255,255,255,0.03) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(255,255,255,0.03) 59px,rgba(255,255,255,0.03) 60px);pointer-events:none}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 5vw 80px 6vw;position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(204,41,54,0.15);border:1px solid rgba(204,41,54,0.4);color:var(--red);font-size:11px;font-family:var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;padding:6px 14px;margin-bottom:36px;width:fit-content}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--gray-mid);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px}
+.hero-title{font-family:var(--font-display);font-size:clamp(52px,7vw,88px);line-height:0.95;color:white;margin-bottom:8px}
+.hero-title em{color:var(--red);font-style:normal;display:block}
+.hero-subtitle{font-size:15px;font-weight:300;color:rgba(255,255,255,0.6);max-width:440px;line-height:1.7;margin-top:24px;margin-bottom:48px;border-left:2px solid var(--red);padding-left:16px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);margin-bottom:48px}
+.hero-stat{background:rgba(255,255,255,0.03);padding:20px 16px;text-align:center}
+.hero-stat-num{font-family:var(--font-display);font-size:36px;color:var(--red);display:block;line-height:1}
+.hero-stat-label{font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px;font-family:var(--font-mono);letter-spacing:0.05em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:white;padding:14px 28px;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-primary svg{width:14px;height:14px;fill:currentColor}
+.btn-secondary{border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.7);padding:14px 28px;font-size:12px;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.2s}
+.btn-secondary:hover{border-color:white;color:white}
+.hero-right{position:relative;overflow:hidden}
+.hero-visual{width:100%;height:100%;min-height:100vh;background:#1a1008;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hero-tower-svg{width:100%;height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--black) 0%,transparent 40%),linear-gradient(to top,var(--black) 0%,transparent 30%)}
+.hero-source{position:absolute;bottom:24px;left:5vw;font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.1em;border-left:2px solid var(--red);padding-left:10px;z-index:2}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .hero-left{min-height:100vh}
+}
+
+/* SECTIONS */
+section{padding:100px 6vw}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-tag{font-family:var(--font-mono);font-size:11px;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-tag::before{content:'';width:24px;height:1px;background:var(--red)}
+.section-title{font-family:var(--font-display);font-size:clamp(36px,5vw,62px);line-height:1;margin-bottom:20px}
+.section-title em{color:var(--red);font-style:normal}
+.section-lead{font-size:16px;font-weight:300;color:var(--gray-dark);max-width:600px;line-height:1.8;margin-bottom:60px}
+
+/* KEY MESSAGE */
+.keymsg{background:var(--black);padding:80px 6vw;overflow:hidden;position:relative}
+.keymsg::after{content:'';position:absolute;right:-100px;top:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(204,41,54,0.1) 0%,transparent 70%);pointer-events:none}
+.keymsg-inner{max-width:1200px;margin:0 auto}
+.keymsg-bracket{display:flex;gap:32px;align-items:stretch}
+.keymsg-line{width:3px;background:var(--red);flex-shrink:0}
+.keymsg-content{}
+.keymsg-label{font-family:var(--font-mono);font-size:11px;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:16px}
+.keymsg-text{font-family:var(--font-display);font-size:clamp(28px,4.5vw,60px);color:white;line-height:1.05}
+.keymsg-text em{color:var(--red);font-style:normal}
+.keymsg-arrow{font-family:var(--font-display);font-size:clamp(28px,4.5vw,60px);color:var(--red);display:inline}
+
+/* INTRO CARDS */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gray-light)}
+.intro-card{background:white;padding:48px 40px}
+.intro-card-icon{width:56px;height:56px;background:rgba(204,41,54,0.08);border:1px solid rgba(204,41,54,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:28px}
+.intro-card-icon svg{width:28px;height:28px;stroke:var(--red);fill:none;stroke-width:1.5}
+.intro-card h3{font-family:var(--font-display);font-size:22px;color:var(--red);letter-spacing:0.05em;margin-bottom:20px}
+.intro-card ul{list-style:none}
+.intro-card ul li{font-size:14px;font-weight:300;color:var(--gray-dark);padding:8px 0;border-bottom:1px solid var(--gray-light);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.intro-card ul li::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;flex-shrink:0;margin-top:7px}
+@media(max-width:768px){.intro-grid{grid-template-columns:1fr}}
+
+/* THEORY */
+.theory{background:var(--off-white)}
+.theory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.theory-card{background:white;padding:40px 32px;border-top:3px solid var(--red)}
+.theory-card-icon{width:48px;height:48px;margin-bottom:24px;opacity:0.8}
+.theory-card h3{font-family:var(--font-display);font-size:20px;color:var(--red);letter-spacing:0.04em;margin-bottom:20px;line-height:1.1}
+.theory-card p{font-size:13px;font-weight:300;color:var(--gray-dark);line-height:1.7;border-top:1px solid var(--gray-light);padding-top:10px;margin-top:8px}
+.theory-card p+p{margin-top:6px}
+@media(max-width:900px){.theory-grid{grid-template-columns:1fr}}
+
+/* DATA TABLE */
+.data-section{background:var(--black)}
+.data-section .section-title{color:white}
+.data-section .section-lead{color:rgba(255,255,255,0.5)}
+.data-table-wrap{overflow-x:auto;margin-bottom:48px}
+table.data-table{width:100%;border-collapse:collapse;font-size:14px}
+.data-table th{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);padding:12px 20px;border-bottom:1px solid rgba(204,41,54,0.4);text-align:left;white-space:nowrap}
+.data-table td{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);color:rgba(255,255,255,0.75);font-weight:300}
+.data-table tr:nth-child(even) td{background:rgba(255,255,255,0.025)}
+.data-table td:first-child{font-family:var(--font-mono);color:rgba(255,255,255,0.4)}
+.data-table td:not(:first-child){text-align:center}
+.data-table tr:last-child td{border-bottom:none;color:white;font-weight:400}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1)}
+.kpi{background:rgba(255,255,255,0.03);padding:32px 24px;text-align:center}
+.kpi-num{font-family:var(--font-display);font-size:clamp(40px,6vw,72px);color:var(--red);line-height:1;display:block}
+.kpi-label{font-size:12px;font-weight:300;color:rgba(255,255,255,0.4);margin-top:8px;font-family:var(--font-mono)}
+@media(max-width:768px){.kpi-grid{grid-template-columns:1fr}}
+
+/* EXTREME WEATHER */
+.extreme{background:white}
+.extreme-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.extreme-left{}
+.extreme-box{background:var(--off-white);border:1px solid var(--gray-light);padding:32px;margin-bottom:24px}
+.extreme-box h3{font-family:var(--font-display);font-size:20px;color:var(--black);margin-bottom:16px;letter-spacing:0.03em}
+.extreme-box ul{list-style:none}
+.extreme-box ul li{font-size:13px;font-weight:300;color:var(--gray-dark);padding:6px 0;border-bottom:1px solid var(--gray-light);display:flex;align-items:baseline;gap:8px;line-height:1.5}
+.extreme-box ul li::before{content:'→';color:var(--red);flex-shrink:0;font-size:11px}
+.highlight-pct{color:var(--red);font-weight:600;font-family:var(--font-mono)}
+.extreme-right{}
+.chain-title{font-family:var(--font-mono);font-size:11px;color:var(--gray-mid);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px}
+.chain{display:flex;flex-direction:column;gap:0}
+.chain-step{display:flex;align-items:stretch;gap:16px}
+.chain-step-left{display:flex;flex-direction:column;align-items:center}
+.chain-dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:22px}
+.chain-line{width:1px;background:rgba(204,41,54,0.3);flex:1;min-height:20px}
+.chain-step:last-child .chain-line{display:none}
+.chain-content{flex:1;padding:14px 20px;border:1px solid var(--gray-light);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.chain-content.final{background:var(--red);border-color:var(--red)}
+.chain-content svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.5;flex-shrink:0}
+.chain-content.final svg{stroke:white}
+.chain-content span{font-size:14px;font-weight:300;color:var(--gray-dark)}
+.chain-content.final span{color:white;font-weight:600}
+@media(max-width:900px){.extreme-grid{grid-template-columns:1fr}}
+
+/* ANALYSIS */
+.analysis{background:var(--off-white)}
+.analysis-list{display:flex;flex-direction:column;gap:1px;background:var(--gray-light)}
+.analysis-item{background:white;display:grid;grid-template-columns:80px 160px 1fr;align-items:center;gap:0}
+.analysis-num{font-family:var(--font-display);font-size:48px;color:var(--gray-light);padding:28px 24px;border-right:1px solid var(--gray-light);text-align:center;line-height:1}
+.analysis-icon-wrap{padding:28px 24px;border-right:1px solid var(--gray-light);display:flex;flex-direction:column;align-items:center;gap:8px}
+.analysis-icon-wrap svg{width:32px;height:32px;stroke:var(--red);fill:none;stroke-width:1.5}
+.analysis-icon-label{font-family:var(--font-mono);font-size:10px;color:var(--red);letter-spacing:0.08em;text-transform:uppercase;text-align:center;line-height:1.3}
+.analysis-text{padding:28px 32px}
+.analysis-text h3{font-size:15px;font-weight:600;color:var(--black);margin-bottom:10px;letter-spacing:0.02em}
+.analysis-text ul{list-style:none}
+.analysis-text ul li{font-size:13px;font-weight:300;color:var(--gray-dark);padding:3px 0;display:flex;align-items:baseline;gap:8px}
+.analysis-text ul li::before{content:'•';color:var(--red);flex-shrink:0}
+@media(max-width:768px){
+  .analysis-item{grid-template-columns:1fr}
+  .analysis-num{display:none}
+  .analysis-icon-wrap{flex-direction:row;border-right:none;border-bottom:1px solid var(--gray-light);padding:16px 24px}
+  .analysis-text{padding:20px 24px}
+}
+
+/* KEY POINT */
+.keypoint{background:var(--black);padding:80px 6vw;position:relative;overflow:hidden}
+.keypoint::before{content:'';position:absolute;left:-200px;bottom:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(204,41,54,0.08) 0%,transparent 70%);pointer-events:none}
+.keypoint-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.keypoint-left{}
+.keypoint-box{border:2px solid var(--red);padding:40px}
+.keypoint-box-label{font-family:var(--font-mono);font-size:11px;color:var(--red);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:20px}
+.keypoint-box-text{font-family:var(--font-body);font-size:15px;font-weight:300;color:white;line-height:1.9}
+.keypoint-box-text strong{color:var(--red);font-weight:600}
+.keypoint-right{}
+.keypoint-visual{display:flex;flex-direction:column;gap:16px}
+.kp-label{font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
+.kp-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.kp-bar-label{font-size:12px;color:rgba(255,255,255,0.6);width:80px;flex-shrink:0;font-family:var(--font-mono)}
+.kp-bar-track{flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.kp-bar{height:100%;background:var(--red);border-radius:2px;transition:width 1s ease}
+.kp-bar-val{font-family:var(--font-display);font-size:18px;color:var(--red);width:60px;text-align:right;flex-shrink:0}
+@media(max-width:900px){.keypoint-inner{grid-template-columns:1fr}.keypoint-right{display:none}}
+
+/* CONCLUSION */
+.conclusion{background:var(--off-white)}
+.conclusion-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.conclusion-box{background:white;padding:40px;border-top:3px solid var(--black)}
+.conclusion-box.highlight{border-top-color:var(--red)}
+.conclusion-box h3{font-family:var(--font-display);font-size:20px;color:var(--black);margin-bottom:20px;letter-spacing:0.04em}
+.conclusion-box ul{list-style:none}
+.conclusion-box ul li{font-size:13px;font-weight:300;color:var(--gray-dark);padding:8px 0;border-bottom:1px solid var(--gray-light);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.conclusion-box ul li svg{width:16px;height:16px;stroke:var(--red);fill:none;stroke-width:2;flex-shrink:0;margin-top:2px}
+.recs-grid{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.rec-card{background:white;padding:28px;border-left:3px solid var(--red);display:flex;gap:16px;align-items:flex-start}
+.rec-card-icon{width:40px;height:40px;background:rgba(204,41,54,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rec-card-icon svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.5}
+.rec-card h4{font-size:13px;font-weight:600;color:var(--black);margin-bottom:6px;letter-spacing:0.02em}
+.rec-card p{font-size:12px;font-weight:300;color:var(--gray-dark);line-height:1.6}
+@media(max-width:768px){.conclusion-grid{grid-template-columns:1fr}.recs-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--black);padding:48px 6vw;border-top:1px solid rgba(255,255,255,0.08)}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo-mark{width:28px;height:28px;background:var(--red);display:flex;align-items:center;justify-content:center}
+.footer-logo-mark svg{width:16px;height:16px;fill:white}
+.footer-brand{font-family:var(--font-display);font-size:16px;letter-spacing:0.05em;color:var(--red)}
+.footer-brand span{color:rgba(255,255,255,0.4)}
+.footer-info{font-family:var(--font-mono);font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.08em;line-height:1.8;text-align:right}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg viewBox="0 0 18 18"><polygon points="9,1 17,16 1,16"/></svg>
+      </div>
+      <span class="nav-brand">VIETTEL <span>NETWORKS</span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#intro">Giới thiệu</a></li>
+      <li><a href="#data">Dữ liệu</a></li>
+      <li><a href="#analysis">Phân tích</a></li>
+      <li><a href="#conclusion">Kết luận</a></li>
+    </ul>
+    <a href="#conclusion" class="nav-cta">Xem báo cáo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Báo cáo tham luận — 2025</div>
+    <div class="hero-eyebrow">Viettel Networks / Phân tích năng lượng</div>
+    <h1 class="hero-title">
+      ẢNH HƯỞNG<br>CỦA THỜI TIẾT
+      <em>ĐỐI VỚI GIÁ ĐIỆN</em>
+      TĂNG HIỆN NAY
+    </h1>
+    <p class="hero-subtitle">Phân tích mối quan hệ giữa thời tiết khắc nghiệt và biến động giá điện tại Việt Nam. Dữ liệu 5 năm 2019–2023 từ EVN & Tổng cục Khí tượng Thủy văn.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">+5,8%</span>
+        <div class="hero-stat-label">Nhiệt độ TB<br>tăng trưởng</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">+16,7%</span>
+        <div class="hero-stat-label">Tiêu thụ điện<br>tăng trưởng</div>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">+30,6%</span>
+        <div class="hero-stat-label">Giá điện TB<br>tăng trưởng</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#data" class="btn-primary">
+        <svg viewBox="0 0 14 14"><path d="M7 1v9M3 6l4 4 4-4M1 12h12"/></svg>
+        Xem dữ liệu
+      </a>
+      <a href="#conclusion" class="btn-secondary">Khuyến nghị chính sách</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <svg class="hero-tower-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="skyGlow" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#1a0a02" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#0a0804" stop-opacity="1"/>
+          </radialGradient>
+          <radialGradient id="lightGlow" cx="50%" cy="40%" r="50%">
+            <stop offset="0%" stop-color="#cc2936" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#cc2936" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <rect width="600" height="700" fill="url(#skyGlow)"/>
+        <rect width="600" height="700" fill="url(#lightGlow)"/>
+        <!-- Storm clouds -->
+        <ellipse cx="200" cy="200" rx="180" ry="80" fill="#1a1208" opacity="0.9"/>
+        <ellipse cx="400" cy="160" rx="200" ry="90" fill="#111008" opacity="0.95"/>
+        <ellipse cx="300" cy="120" rx="250" ry="70" fill="#0d0c08" opacity="1"/>
+        <!-- Lightning bolts -->
+        <polyline points="280,100 260,160 275,160 250,230" stroke="#CC2936" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <polyline points="380,80 360,150 372,150 348,220" stroke="#CC2936" stroke-width="1" fill="none" opacity="0.5"/>
+        <polyline points="160,120 148,180 158,178 140,240" stroke="#CC2936" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <!-- Power tower structure -->
+        <g stroke="#aaa090" stroke-width="1.2" fill="none" opacity="0.9">
+          <!-- Main legs -->
+          <line x1="280" y1="650" x2="300" y2="250"/>
+          <line x1="320" y1="650" x2="300" y2="250"/>
+          <line x1="260" y1="650" x2="280" y2="350"/>
+          <line x1="340" y1="650" x2="320" y2="350"/>
+          <!-- Cross arms -->
+          <line x1="220" y1="300" x2="380" y2="300"/>
+          <line x1="230" y1="340" x2="370" y2="340"/>
+          <line x1="240" y1="380" x2="360" y2="380"/>
+          <line x1="250" y1="420" x2="350" y2="420"/>
+          <line x1="255" y1="460" x2="345" y2="460"/>
+          <!-- Diagonals on arm -->
+          <line x1="220" y1="300" x2="240" y2="380"/>
+          <line x1="380" y1="300" x2="360" y2="380"/>
+          <line x1="240" y1="380" x2="255" y2="460"/>
+          <line x1="360" y1="380" x2="345" y2="460"/>
+          <!-- Cross braces -->
+          <line x1="268" y1="400" x2="332" y2="400"/>
+          <line x1="263" y1="440" x2="337" y2="440"/>
+          <line x1="270" y1="480" x2="330" y2="480"/>
+          <line x1="268" y1="520" x2="332" y2="520"/>
+          <line x1="270" y1="560" x2="330" y2="560"/>
+          <line x1="268" y1="600" x2="332" y2="600"/>
+          <!-- Diagonal braces on legs -->
+          <line x1="268" y1="400" x2="280" y2="350"/>
+          <line x1="332" y1="400" x2="320" y2="350"/>
+          <line x1="263" y1="440" x2="268" y2="400"/>
+          <line x1="337" y1="440" x2="332" y2="400"/>
+        </g>
+        <!-- Power lines -->
+        <path d="M0,295 Q110,310 220,300 Q300,292 380,300 Q470,308 600,290" stroke="#777" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <path d="M0,340 Q110,355 230,340 Q300,332 370,340 Q470,352 600,335" stroke="#777" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <path d="M0,382 Q110,395 240,380 Q300,372 360,380 Q470,396 600,378" stroke="#777" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <!-- Glow on tower top -->
+        <circle cx="300" cy="250" r="8" fill="#CC2936" opacity="0.6" filter="url(#blur)"/>
+        <circle cx="300" cy="250" r="3" fill="#CC2936" opacity="0.9"/>
+        <!-- Ground -->
+        <rect x="0" y="640" width="600" height="60" fill="#0a0804"/>
+      </svg>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-source">Nguồn: EVN & Tổng cục Khí tượng Thủy văn | Giai đoạn: 2019–2023</div>
+</section>
+
+<!-- KEY MESSAGE -->
+<div class="keymsg">
+  <div class="keymsg-inner">
+    <div class="keymsg-bracket">
+      <div class="keymsg-line"></div>
+      <div class="keymsg-content">
+        <div class="keymsg-label">Key Message</div>
+        <div class="keymsg-text">
+          Thời tiết khắc nghiệt làm tăng nhu cầu điện, ảnh hưởng chi phí sản xuất &amp; truyền tải
+          <span class="keymsg-arrow"> → </span>
+          <em>Giá điện tăng</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro" style="background:white;padding:100px 6vw">
+  <div class="section-inner">
+    <div class="section-tag">01 — Giới thiệu &amp; tóm tắt</div>
+    <h2 class="section-title">Bối cảnh &amp; <em>Mục tiêu</em></h2>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-card-icon">
+          <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 4v4M14 20v4M4 14h4M20 14h4"/><circle cx="14" cy="14" r="4"/></svg>
+        </div>
+        <h3>BỐI CẢNH</h3>
+        <ul>
+          <li>Biến đổi khí hậu ngày càng nghiêm trọng</li>
+          <li>Thời tiết tác động trực tiếp đến nhu cầu và giá điện</li>
+          <li>Giá điện xu hướng tăng nhanh tại nhiều quốc gia</li>
+          <li>Dữ liệu 5 năm 2019–2023 từ EVN &amp; Khí tượng Thủy văn</li>
+        </ul>
+      </div>
+      <div class="intro-card">
+        <div class="intro-card-icon">
+          <svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="5"/><line x1="14" y1="4" x2="14" y2="9"/><line x1="14" y1="19" x2="14" y2="24"/><line x1="4" y1="14" x2="9" y2="14"/><line x1="19" y1="14" x2="24" y2="14"/></svg>
+        </div>
+        <h3>MỤC TIÊU NGHIÊN CỨU</h3>
+        <ul>
+          <li>Phân tích vai trò thời tiết trong biến động giá điện</li>
+          <li>Đánh giá tác động: nắng nóng, rét đậm, mưa lớn, bão</li>
+          <li>Đề xuất chính sách điều tiết giá điện hiệu quả</li>
+          <li>Cung cấp cơ sở khoa học cho quản lý năng lượng</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEORY -->
+<section id="theory" class="theory">
+  <div class="section-inner">
+    <div class="section-tag">02 — Cơ sở lý thuyết</div>
+    <h2 class="section-title">Ba trụ cột <em>phân tích</em></h2>
+    <div class="theory-grid">
+      <div class="theory-card">
+        <svg class="theory-card-icon" viewBox="0 0 48 48" fill="none" stroke="#CC2936" stroke-width="1.5"><circle cx="24" cy="28" r="14"/><path d="M20 20V14a4 4 0 0 1 8 0v6"/><line x1="24" y1="24" x2="24" y2="30"/></svg>
+        <h3>GIÁ ĐIỆN &amp; CƠ CHẾ HÌNH THÀNH</h3>
+        <p>Chi phí nhiên liệu, vận hành, bảo trì</p>
+        <p>Đầu tư lưới điện, thuế &amp; phí bổ sung</p>
+        <p>Cung cấp điện: khả năng sản xuất &amp; truyền tải</p>
+        <p>Nhu cầu điện: biến động theo mùa, giờ, khí hậu</p>
+        <p>Chi phí biến đổi: nhiên liệu, sửa chữa thiên tai</p>
+      </div>
+      <div class="theory-card">
+        <svg class="theory-card-icon" viewBox="0 0 48 48" fill="none" stroke="#CC2936" stroke-width="1.5"><path d="M24 6 Q30 16 38 16 Q30 26 38 36 Q24 32 10 36 Q18 26 10 16 Q18 16 24 6Z"/><circle cx="24" cy="24" r="4"/></svg>
+        <h3>THỜI TIẾT &amp; NHU CẦU ĐIỆN</h3>
+        <p>Nắng nóng: tăng nhu cầu điều hòa, quạt điện</p>
+        <p>Lạnh khắc nghiệt: tăng nhu cầu sưởi ấm miền Bắc</p>
+        <p>Mưa lớn, bão: gián đoạn truyền tải &amp; thủy điện</p>
+        <p>Gió mạnh: ảnh hưởng nhà máy năng lượng gió</p>
+      </div>
+      <div class="theory-card">
+        <svg class="theory-card-icon" viewBox="0 0 48 48" fill="none" stroke="#CC2936" stroke-width="1.5"><circle cx="14" cy="24" r="6"/><circle cx="34" cy="14" r="6"/><circle cx="34" cy="34" r="6"/><line x1="20" y1="21" x2="28" y2="17"/><line x1="20" y1="27" x2="28" y2="31"/></svg>
+        <h3>TƯƠNG QUAN THỜI TIẾT – GIÁ ĐIỆN</h3>
+        <p>Theo nghiên cứu quốc tế:</p>
+        <p>Đợt nắng nóng / lạnh kéo dài tăng giá điện <strong style="color:var(--red)">10%–30%</strong> so với bình thường</p>
+        <p>Chênh lệch cung cầu là nguyên nhân chính</p>
+        <p>Thiên tai tăng chi phí dự phòng &amp; sửa chữa lưới</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA -->
+<section id="data" class="data-section" style="padding:100px 6vw">
+  <div class="section-inner">
+    <div class="section-tag" style="color:var(--red)">03 — Dữ liệu thực tế 2019–2023</div>
+    <h2 class="section-title" style="color:white">Số liệu từ <em>EVN &amp; Khí tượng</em></h2>
+    <p class="section-lead">Nguồn: Tổng cục Khí tượng Thủy văn &amp; Tập đoàn Điện lực Việt Nam (EVN)</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Năm</th>
+            <th>Nhiệt độ TB mùa hè (°C)</th>
+            <th>Tiêu thụ điện mùa hè (GWh)</th>
+            <th>Giá điện TB (VND/kWh)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2019</td><td>34,5</td><td>4.800</td><td>1.800</td></tr>
+          <tr><td>2020</td><td>35,2</td><td>5.050</td><td>1.900</td></tr>
+          <tr><td>2021</td><td>35,8</td><td>5.200</td><td>2.050</td></tr>
+          <tr><td>2022</td><td>36,1</td><td>5.400</td><td>2.200</td></tr>
+          <tr><td>2023</td><td>36,5</td><td>5.600</td><td>2.350</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-num">+5,8%</span>
+        <div class="kpi-label">Tăng trưởng nhiệt độ TB</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">+16,7%</span>
+        <div class="kpi-label">Tăng trưởng tiêu thụ điện</div>
+      </div>
+      <div class="kpi">
+        <span class="kpi-num">+30,6%</span>
+        <div class="kpi-label">Tăng trưởng giá điện TB</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTREME WEATHER -->
+<section class="extreme">
+  <div class="section-inner">
+    <div class="section-tag">04 — Thời tiết cực đoan &amp; gián đoạn nguồn cung</div>
+    <h2 class="section-title">Chuỗi nhân quả <em>tác động</em></h2>
+    <div class="extreme-grid">
+      <div class="extreme-left">
+        <div class="extreme-box">
+          <h3>BÃO, LŨ, GIÓ MẠNH (2020–2023)</h3>
+          <ul>
+            <li>Xảy ra tại miền Trung và miền Bắc</li>
+            <li>Sản lượng điện gián đoạn trung bình <span class="highlight-pct">5–10%</span> / tuần</li>
+            <li>Tăng chi phí bảo trì &amp; vận hành lưới điện</li>
+            <li>Áp lực tăng giá tạm thời <span class="highlight-pct">5%–15%</span> mỗi đợt thiên tai</li>
+          </ul>
+        </div>
+      </div>
+      <div class="extreme-right">
+        <div class="chain-title">Tác động chuỗi nhân quả</div>
+        <div class="chain">
+          <div class="chain-step">
+            <div class="chain-step-left"><div class="chain-dot"></div><div class="chain-line"></div></div>
+            <div class="chain-content">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="4"/><path d="M2 18c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <span>Thời tiết cực đoan</span>
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-left"><div class="chain-dot"></div><div class="chain-line"></div></div>
+            <div class="chain-content">
+              <svg viewBox="0 0 20 20"><path d="M11 2L4 12h6l-1 6 7-10h-6l1-6z"/></svg>
+              <span>Nhu cầu điện tăng đột biến</span>
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-left"><div class="chain-dot"></div><div class="chain-line"></div></div>
+            <div class="chain-content">
+              <svg viewBox="0 0 20 20"><rect x="2" y="10" width="16" height="8" rx="1"/><path d="M5 10V7a5 5 0 0 1 10 0v3"/></svg>
+              <span>Nguồn cung bị gián đoạn</span>
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-left"><div class="chain-dot"></div><div class="chain-line"></div></div>
+            <div class="chain-content">
+              <svg viewBox="0 0 20 20"><circle cx="10" cy="12" r="5"/><path d="M10 7V4M7 7.9L5 6M13 7.9L15 6"/></svg>
+              <span>Chi phí sản xuất &amp; truyền tải tăng</span>
+            </div>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-left"><div class="chain-dot" style="background:white"></div></div>
+            <div class="chain-content final">
+              <svg viewBox="0 0 20 20"><polyline points="2,14 7,8 11,11 18,4"/><polyline points="14,4 18,4 18,8"/></svg>
+              <span>GIÁ ĐIỆN TĂNG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYSIS -->
+<section id="analysis" class="analysis">
+  <div class="section-inner">
+    <div class="section-tag">05 — Phân tích &amp; thảo luận</div>
+    <h2 class="section-title">Ba góc nhìn <em>chuyên sâu</em></h2>
+    <div class="analysis-list">
+      <div class="analysis-item">
+        <div class="analysis-num">01</div>
+        <div class="analysis-icon-wrap">
+          <svg viewBox="0 0 32 32"><path d="M8 28V16M16 28V8M24 28V20"/><rect x="4" y="28" width="24" height="2" rx="1"/></svg>
+          <div class="analysis-icon-label">Nhu cầu<br>điện</div>
+        </div>
+        <div class="analysis-text">
+          <h3>NHU CẦU ĐIỆN</h3>
+          <ul>
+            <li>Tăng mạnh vào mùa nắng nóng và lạnh khắc nghiệt</li>
+            <li>Làm tăng giá điện tức thời do chênh lệch cung cầu</li>
+            <li>Đô thị hóa khiến nhu cầu điều hòa tăng cao</li>
+          </ul>
+        </div>
+      </div>
+      <div class="analysis-item">
+        <div class="analysis-num">02</div>
+        <div class="analysis-icon-wrap">
+          <svg viewBox="0 0 32 32"><rect x="4" y="18" width="8" height="10"/><rect x="12" y="12" width="8" height="16"/><rect x="20" y="6" width="8" height="22"/><path d="M2 30h28"/><path d="M8 14l-.5-3 4-2 4 3 4-4 4 2"/></svg>
+          <div class="analysis-icon-label">Nguồn cung<br>điện</div>
+        </div>
+        <div class="analysis-text">
+          <h3>NGUỒN CUNG ĐIỆN</h3>
+          <ul>
+            <li>Thời tiết cực đoan tác động trực tiếp đến cung cấp điện</li>
+            <li>Chi phí sản xuất &amp; truyền tải tăng theo</li>
+            <li>Lưới điện chưa đủ năng lực dự phòng thiên tai</li>
+          </ul>
+        </div>
+      </div>
+      <div class="analysis-item">
+        <div class="analysis-num">03</div>
+        <div class="analysis-icon-wrap">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M4 28c0-6.6 5.4-12 12-12s12 5.4 12 12"/><path d="M16 4v3M16 13v3"/></svg>
+          <div class="analysis-icon-label">Năng lượng<br>tái tạo</div>
+        </div>
+        <div class="analysis-text">
+          <h3>NĂNG LƯỢNG TÁI TẠO</h3>
+          <ul>
+            <li>Mặt trời, gió, thủy điện đều bị ảnh hưởng bởi thời tiết</li>
+            <li>Khả năng bù đắp nhu cầu thay thế bị hạn chế</li>
+            <li>Biến đổi khí hậu → nguyên nhân ngày càng quan trọng</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY POINT -->
+<div class="keypoint">
+  <div class="keypoint-inner">
+    <div class="keypoint-left">
+      <div class="keypoint-box">
+        <div class="keypoint-box-label">Điểm mấu chốt</div>
+        <p class="keypoint-box-text">Biến đổi khí hậu đang trở thành nguyên nhân ngày càng quan trọng làm giá điện tăng. <strong>Chuẩn bị lưới điện và dự trữ năng lượng chưa đáp ứng đủ nhu cầu</strong> trong các đợt thời tiết cực đoan.</p>
+      </div>
+    </div>
+    <div class="keypoint-right">
+      <div class="keypoint-visual">
+        <div class="kp-label">Tác động theo loại thời tiết</div>
+        <div class="kp-bar-row">
+          <span class="kp-bar-label">Nắng nóng</span>
+          <div class="kp-bar-track"><div class="kp-bar" style="width:90%"></div></div>
+          <span class="kp-bar-val">+30%</span>
+        </div>
+        <div class="kp-bar-row">
+          <span class="kp-bar-label">Rét đậm</span>
+          <div class="kp-bar-track"><div class="kp-bar" style="width:65%"></div></div>
+          <span class="kp-bar-val">+22%</span>
+        </div>
+        <div class="kp-bar-row">
+          <span class="kp-bar-label">Bão, lũ</span>
+          <div class="kp-bar-track"><div class="kp-bar" style="width:45%"></div></div>
+          <span class="kp-bar-val">+15%</span>
+        </div>
+        <div class="kp-bar-row">
+          <span class="kp-bar-label">Mưa lớn</span>
+          <div class="kp-bar-track"><div class="kp-bar" style="width:30%"></div></div>
+          <span class="kp-bar-val">+10%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<section id="conclusion" class="conclusion">
+  <div class="section-inner">
+    <div class="section-tag">06 — Kết luận &amp; khuyến nghị</div>
+    <h2 class="section-title">Kết luận &amp; <em>chính sách</em></h2>
+    <div class="conclusion-grid">
+      <div class="conclusion-box">
+        <h3>KẾT LUẬN</h3>
+        <ul>
+          <li>
+            <svg viewBox="0 0 16 16"><polyline points="2,9 6,13 14,4"/></svg>
+            Thời tiết là yếu tố quan trọng tác động đến giá điện, đặc biệt trong bối cảnh biến đổi khí hậu
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16"><polyline points="2,9 6,13 14,4"/></svg>
+            Nắng nóng, lạnh khắc nghiệt, mưa lớn, bão làm tăng nhu cầu và chi phí vận hành → giá điện tăng
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16"><polyline points="2,9 6,13 14,4"/></svg>
+            Nghiên cứu cung cấp cơ sở khoa học để hoạch định chính sách năng lượng và quản lý giá điện linh hoạt theo điều kiện thời tiết
+          </li>
+        </ul>
+      </div>
+      <div class="conclusion-box highlight" style="background:var(--black)">
+        <h3 style="color:white">NGUỒN DỮ LIỆU</h3>
+        <ul>
+          <li style="border-bottom-color:rgba(255,255,255,0.1)">
+            <svg viewBox="0 0 16 16" style="stroke:white"><path d="M2 4h12v10H2z"/><path d="M5 4V2h6v2"/><line x1="5" y1="8" x2="11" y2="8"/><line x1="5" y1="11" x2="9" y2="11"/></svg>
+            <span style="color:rgba(255,255,255,0.7);font-size:13px">Tổng cục Khí tượng Thủy văn Việt Nam</span>
+          </li>
+          <li style="border-bottom-color:rgba(255,255,255,0.1)">
+            <svg viewBox="0 0 16 16" style="stroke:white"><path d="M2 4h12v10H2z"/><path d="M5 4V2h6v2"/><line x1="5" y1="8" x2="11" y2="8"/><line x1="5" y1="11" x2="9" y2="11"/></svg>
+            <span style="color:rgba(255,255,255,0.7);font-size:13px">Tập đoàn Điện lực Việt Nam (EVN)</span>
+          </li>
+          <li style="border-bottom:none">
+            <svg viewBox="0 0 16 16" style="stroke:white"><circle cx="8" cy="8" r="6"/><line x1="8" y1="5" x2="8" y2="8"/><line x1="8" y1="8" x2="11" y2="10"/></svg>
+            <span style="color:rgba(255,255,255,0.7);font-size:13px">Giai đoạn nghiên cứu: 2019–2023</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="recs-grid">
+      <div class="rec-card">
+        <div class="rec-card-icon">
+          <svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14M5 5l10 10M15 5L5 15"/></svg>
+        </div>
+        <div>
+          <h4>Đầu tư nâng cấp lưới điện</h4>
+          <p>Nâng cấp hệ thống dự phòng để giảm thiểu gián đoạn nguồn cung trong mùa thời tiết khắc nghiệt</p>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-card-icon">
+          <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 3v4M3 10h4M10 17v-4M17 10h-4"/></svg>
+        </div>
+        <div>
+          <h4>Khuyến khích năng lượng tái tạo</h4>
+          <p>Kết hợp lưu trữ năng lượng để giảm áp lực khi nhu cầu tăng đột ngột</p>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-card-icon">
+          <svg viewBox="0 0 20 20"><path d="M2 10h16M10 2v16"/><circle cx="10" cy="10" r="4"/></svg>
+        </div>
+        <div>
+          <h4>Cơ chế giá điện linh hoạt theo mùa</h4>
+          <p>Điều tiết theo điều kiện thời tiết, giúp cân bằng cung cầu và giảm thiểu tác động tăng giá</p>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-card-icon">
+          <svg viewBox="0 0 20 20"><path d="M10 2l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/></svg>
+        </div>
+        <div>
+          <h4>Tuyên truyền tiết kiệm điện</h4>
+          <p>Nâng cao ý thức trong các đợt thời tiết cực đoan nhằm giảm áp lực lên hệ thống điện</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-mark">
+        <svg viewBox="0 0 18 18"><polygon points="9,1 17,16 1,16"/></svg>
+      </div>
+      <span class="footer-brand">VIETTEL <span>NETWORKS</span></span>
+    </div>
+    <div class="footer-info">
+      Báo cáo tham luận — 2025<br>
+      © Viettel Networks. Bảo lưu mọi quyền.<br>
+      Nguồn: EVN &amp; Tổng cục Khí tượng Thủy văn | 2019–2023
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
